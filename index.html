@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scailed: AI set up inside your business</title>
+<meta name="description" content="Scailed builds AI into the tools your business already uses, and makes digital products you can buy and use yourself.">
+<meta name="theme-color" content="#0b0d15">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <path id="s" fill="currentColor" d="M510,402C524.3 401.8 552.3 404.5 566 409C579.7 413.5 585.7 419.3 592 429C598.3 438.7 604 467 604 467C604 467 553 467 553 467C553 467 545.8 451.3 541 447C536.2 442.7 530.2 441.3 524 441C517.8 440.7 508.8 441.7 504 445C499.2 448.3 494.8 455.7 495 461C495.2 466.3 494.2 470.8 505 477C515.8 483.2 546.3 490.7 560 498C573.7 505.3 581 511.5 587 521C593 530.5 596.7 543.2 596 555C595.3 566.8 591.5 581.7 583 592C574.5 602.3 558.8 612 545 617C531.2 622 516.5 624 500 622C483.5 620 458.7 612.5 446 605C433.3 597.5 428.7 585.8 424 577C419.3 568.2 418 552 418 552C418 552 471 552 471 552C471 552 474.2 565 479 570C483.8 575 491.8 580.5 500 582C508.2 583.5 521.3 582.5 528 579C534.7 575.5 539.5 567 540 561C540.5 555 541 549.3 531 543C521 536.7 493.8 530.5 480 523C466.2 515.5 454.7 507.5 448 498C441.3 488.5 439.2 477.3 440 466C440.8 454.7 446.3 439.3 453 430C459.7 420.7 470.5 414.7 480 410C489.5 405.3 495.7 402.2 510 402Z"/>
+</svg>
+
+<header class="bar">
+  <a class="brand" href="#top" aria-label="Scailed, home"><img src="assets/icon.svg" alt="" width="44" height="44">SCAILED</a>
+  <button class="menu-button" popovertarget="menu">Menu</button>
+  <nav id="menu" popover aria-label="Main">
+    <a href="#services">What we do</a>
+    <a href="#process">How it works</a>
+    <a href="#products">Products</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="bar-book" data-book hidden>Book a call</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-words">
+    <h1>Hand the tedious work to AI.</h1>
+    <p>Scailed builds AI into the tools your business already uses. We also make digital products you can buy and use yourself.</p>
+    <div class="actions">
+      <a class="button green" href="#example" data-book>See an example</a>
+      <a class="text-link" href="#products">See digital products</a>
+    </div>
+  </div>
+  <div class="mark" aria-hidden="true">
+    <svg viewBox="0 0 1024 1024">
+      <circle class="disc" cx="512" cy="512" r="478"/>
+      <g class="ring r4"><circle class="w" cx="512" cy="512" r="469" stroke-width="17"/><circle class="b" cx="512" cy="512" r="440" stroke-width="41"/></g>
+      <g class="ring r3"><circle class="g" cx="512" cy="512" r="382" stroke-width="41"/><circle class="w" cx="512" cy="512" r="353" stroke-width="17"/></g>
+      <g class="ring r2"><circle class="w" cx="512" cy="512" r="294" stroke-width="17"/><circle class="b" cx="512" cy="512" r="264" stroke-width="43"/></g>
+      <g class="ring r1"><circle class="g" cx="512" cy="512" r="204" stroke-width="41"/><circle class="w" cx="512" cy="512" r="175" stroke-width="16"/></g>
+      <use href="#s" class="s"/>
+    </svg>
+    <img src="assets/paper.webp" alt="" width="1024" height="1024">
+  </div>
+</section>
+
+<section class="jobs" id="example" aria-labelledby="jobs-title">
+  <div class="jobs-intro">
+    <h2 id="jobs-title"><span class="is-you">Blue is you.</span> <span class="is-ai">Green is AI.</span></h2>
+    <p>Pick a job. Each ring is one step, from the outside in, and its colour shows who does it.</p>
+    <fieldset>
+      <legend>Example jobs</legend>
+      <label><input type="radio" name="job" value="enquiries" checked><span>Answering enquiries</span></label>
+      <label><input type="radio" name="job" value="invoices"><span>Processing invoices</span></label>
+      <label><input type="radio" name="job" value="meetings"><span>Writing up meetings</span></label>
+      <label><input type="radio" name="job" value="report"><span>Weekly report</span></label>
+    </fieldset>
+    <p id="tally" role="status">You do 1 of the 4 steps.</p>
+  </div>
+  <svg class="job-mark" viewBox="30 30 964 964" aria-hidden="true">
+    <circle class="disc" cx="512" cy="512" r="478"/>
+    <circle class="w" cx="512" cy="512" r="469" stroke-width="17"/>
+    <circle pathLength="1" transform="rotate(-90 512 512)" class="band ai" cx="512" cy="512" r="440" stroke-width="41"/>
+    <circle pathLength="1" transform="rotate(-90 512 512)" class="band ai" cx="512" cy="512" r="382" stroke-width="41"/>
+    <circle class="w" cx="512" cy="512" r="353" stroke-width="17"/>
+    <circle class="w" cx="512" cy="512" r="294" stroke-width="17"/>
+    <circle pathLength="1" transform="rotate(-90 512 512)" class="band you" cx="512" cy="512" r="264" stroke-width="43"/>
+    <circle pathLength="1" transform="rotate(-90 512 512)" class="band ai" cx="512" cy="512" r="204" stroke-width="41"/>
+    <circle class="w" cx="512" cy="512" r="175" stroke-width="16"/>
+    <use href="#s" class="s"/>
+  </svg>
+  <div class="job-result">
+    <ol id="steps">
+      <li class="ai"><b>AI</b><span>Reads the message and works out what it’s about</span></li>
+      <li class="ai"><b>AI</b><span>Finds the answer in your documents and drafts a reply</span></li>
+      <li class="you"><b>You</b><span>Check the draft and change anything you like</span></li>
+      <li class="ai"><b>AI</b><span>Sends the reply and logs it</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2>What we set up for you</h2>
+  <dl>
+    <div><dt>Automation</dt><dd>Repeat jobs that start on their own, and stop for a person wherever you want a check.</dd></div>
+    <div><dt>Integration</dt><dd>AI connected to your email, documents and business software, so nobody has to copy things from one to another.</dd></div>
+    <div><dt>AI infrastructure</dt><dd>The models, accounts, data access and permissions that everything else runs on.</dd></div>
+  </dl>
+</section>
+
+<section class="starts" aria-label="Two ways to start">
+  <div class="start-you">
+    <h2>You have a job you want off your desk</h2>
+    <p>We look at how often it comes round and which tools it touches, then work out which steps AI can take.</p>
+    <a class="button white" data-book hidden>Book a call</a>
+  </div>
+  <div class="start-ai">
+    <h2>You want to use AI but don’t know where</h2>
+    <p>We look at what your business does and what fills your week, then help you find a sensible first job.</p>
+    <a class="button ink" data-book hidden>Book a call</a>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <h2>Start with one job. Add the next when it works.</h2>
+  <ol>
+    <li><svg viewBox="328 328 368 368" aria-hidden="true"><circle class="w" cx="512" cy="512" r="175" stroke-width="16"/><use href="#s" class="s"/></svg>
+      <div><h3>Talk</h3><p>A call about your business and the work that slows it down.</p></div></li>
+    <li><svg viewBox="209 209 606 606" aria-hidden="true"><circle class="w" cx="512" cy="512" r="294" stroke-width="17"/><circle class="b" cx="512" cy="512" r="264" stroke-width="43"/><circle class="g" cx="512" cy="512" r="204" stroke-width="41"/><circle class="w" cx="512" cy="512" r="175" stroke-width="16"/><use href="#s" class="s"/></svg>
+      <div><h3>Map</h3><p>We write down each step of one job. You decide which stay with a person.</p></div></li>
+    <li><svg viewBox="109 109 806 806" aria-hidden="true"><circle class="g" cx="512" cy="512" r="382" stroke-width="41"/><circle class="w" cx="512" cy="512" r="353" stroke-width="17"/><circle class="w" cx="512" cy="512" r="294" stroke-width="17"/><circle class="b" cx="512" cy="512" r="264" stroke-width="43"/><circle class="g" cx="512" cy="512" r="204" stroke-width="41"/><circle class="w" cx="512" cy="512" r="175" stroke-width="16"/><use href="#s" class="s"/></svg>
+      <div><h3>Build</h3><p>We connect it to your tools and test it on your real work with you.</p></div></li>
+    <li><svg viewBox="33 33 958 958" aria-hidden="true"><circle class="w" cx="512" cy="512" r="469" stroke-width="17"/><circle class="b" cx="512" cy="512" r="440" stroke-width="41"/><circle class="g" cx="512" cy="512" r="382" stroke-width="41"/><circle class="w" cx="512" cy="512" r="353" stroke-width="17"/><circle class="w" cx="512" cy="512" r="294" stroke-width="17"/><circle class="b" cx="512" cy="512" r="264" stroke-width="43"/><circle class="g" cx="512" cy="512" r="204" stroke-width="41"/><circle class="w" cx="512" cy="512" r="175" stroke-width="16"/><use href="#s" class="s"/></svg>
+      <div><h3>Grow</h3><p>Your team uses it. When it’s doing its job, we pick the next one.</p></div></li>
+  </ol>
+</section>
+
+<section class="about" id="about">
+  <div class="portrait">
+    <img src="assets/portrait.webp" width="1000" height="1000" loading="lazy" alt="Illustrated portrait of the Scailed character: short dark hair, a beard and a white T-shirt with a red Scailed logo.">
+  </div>
+  <div>
+    <h2>Who we are</h2>
+    <p class="lead">Scailed is an AI and digital products business. We work with companies that have too much repetitive work, and with companies that want to start using AI and need someone to set it up.</p>
+    <p>You don’t need a technical team to work with us. We’ll explain what we’re building in plain words, and tell you when a job is better left to a person.</p>
+    <p>And this is the face you’ll see on our social posts.</p>
+  </div>
+</section>
+
+<section class="products" id="products">
+  <div>
+    <h2>Digital products to use on your own</h2>
+    <p>Not every job needs a project. Buy a ready-made product and put it to work yourself, without booking a call.</p>
+    <a class="button ink" data-shop hidden>Browse products</a>
+  </div>
+  <svg viewBox="0 0 1024 512" aria-hidden="true"><g class="mono"><circle cx="512" cy="512" r="469" stroke-width="17"/><circle cx="512" cy="512" r="412" stroke-width="22"/><circle cx="512" cy="512" r="353" stroke-width="17"/><circle cx="512" cy="512" r="294" stroke-width="17"/><circle cx="512" cy="512" r="234" stroke-width="23"/><circle cx="512" cy="512" r="175" stroke-width="16"/></g></svg>
+</section>
+
+<section class="questions" id="questions">
+  <h2>Common questions</h2>
+  <div>
+    <details open><summary>Do I need to know anything about AI?</summary><p>No. You need to know how the job gets done today. We’ll handle the AI part.</p></details>
+    <details><summary>Will it work with the software I have?</summary><p>That depends on whether your software lets other tools connect to it. Bring a list to the call and we’ll check each one before we agree to build anything.</p></details>
+    <details><summary>What if the AI gets something wrong?</summary><p>It can, so we plan for it. Any step where a mistake would cost you money or a customer should stop for a person to approve.</p></details>
+    <details><summary>Which jobs aren’t a good fit?</summary><p>Jobs you rarely do, jobs that change every time, and decisions that need your judgement. We’d leave those with you.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="44" height="44">SCAILED</a>
+  <nav aria-label="Footer"><a href="#services">What we do</a><a href="#about">Who we are</a><a href="#products">Products</a><a data-book hidden>Book a call</a></nav>
+</footer>
+</body>
+</html>
