@@ -118,7 +118,8 @@ footer { background: var(--ink); color: var(--white); padding: 2.5rem var(--side
 .hero { --face: max(20rem, min(100svh - 23.5rem, 48rem, 42vw)); display: flex; flex-direction: column; align-items: stretch; padding-top: 4.75rem; }
 .hero-words { order: 1; margin-top: clamp(1.75rem, 3vw, 3rem); }
 .stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin-inline: calc(var(--side) * -1); text-align: left; }
-.stage .face { grid-area: 1 / 1 / 2 / 3; justify-self: center; z-index: 2; width: var(--face); min-width: 0; margin: 1.75rem 0; pointer-events: none; }
+.stage .face { grid-area: 1 / 1 / 2 / 3; justify-self: center; z-index: 2; width: var(--face); min-width: 0; margin: 1.75rem 0; border-radius: 50%; }
+.face > * { pointer-events: none; } /* clicking him is not clicking a side */
 .halo { fill: var(--ink); }
 .choice { position: relative; isolation: isolate; overflow: clip; grid-row: 1; display: grid; align-items: center; background: #2c2f38; }
 .choice::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--tint); }
@@ -128,6 +129,8 @@ footer { background: var(--ink); color: var(--white); padding: 2.5rem var(--side
 .choice h2 { font-size: clamp(1.7rem, 2.75vw, 3.4rem); }
 .stage .choice p { margin: 1rem 0 0; max-width: 32ch; font-size: clamp(1rem, 1.2vw, 1.3rem); }
 .choice .button { margin-top: 1.5rem; }
+a.choice { text-decoration: none; }
+a.choice:focus-visible { outline-offset: -8px; }
 .stage:is([data-look="you"], [data-look="wait"]) .path-ai, .stage:is([data-look="ai"], [data-look="wait"]) .path-you { color: #b9bcc5; }
 .stage:is([data-look="you"], [data-look="wait"]) .path-ai::before, .stage:is([data-look="ai"], [data-look="wait"]) .path-you::before { opacity: 0; }
 
@@ -139,6 +142,7 @@ footer { background: var(--ink); color: var(--white); padding: 2.5rem var(--side
   .choice { grid-row: 2; align-items: start; }
   .stage .choice { padding: 1.75rem clamp(1rem, 4vw, 2.5rem) 2rem; }
   .choice h2 { font-size: clamp(1.35rem, 5.4vw, 2.6rem); }
+  .choice .button { padding-inline: 1.1rem; font-size: 1rem; white-space: nowrap; }
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {

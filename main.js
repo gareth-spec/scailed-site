@@ -1,7 +1,6 @@
-// Fill these in before launch. Booking and shop buttons stay hidden until their link is set.
+// Booking buttons stay hidden until their link is set. The shop link is in build.mjs.
 const LINKS = {
   booking: '', // calendar page, e.g. Calendly
-  shop: '',    // digital products store
 };
 
 const $ = (s) => document.querySelector(s);
@@ -12,7 +11,6 @@ function connect(selector, url, label) {
   $$(selector).forEach((a) => { a.href = url; a.textContent = label; a.hidden = false; });
 }
 connect('[data-book]', LINKS.booking, 'Book a call');
-connect('[data-shop]', LINKS.shop, 'Browse products');
 
 // Play each piece once, when it comes into view.
 const seen = new IntersectionObserver((entries) => entries.forEach(({ isIntersecting, target }) => {
