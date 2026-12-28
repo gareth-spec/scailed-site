@@ -23,10 +23,10 @@ const seen = new IntersectionObserver((entries) => entries.forEach(({ isIntersec
 $$('.paths > div').forEach((el) => seen.observe(el));
 document.documentElement.classList.add('motion');
 
-// Rings lean slightly towards the pointer.
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const mark = $('.mark');
-  const lean = (x, y) => { mark.style.setProperty('--px', x); mark.style.setProperty('--py', y); };
-  $('.hero').addEventListener('pointermove', (e) => lean((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1));
-  $('.hero').addEventListener('pointerleave', () => lean(0, 0));
+// The two choices wait in grey until he looks at them. If he cannot move (reduced motion, no 3D), pointing at one does the same job.
+{
+  const stage = document.querySelector('.stage'), calm = matchMedia('(prefers-reduced-motion: reduce)'), stuck = () => calm.matches || !stage.querySelector('.face').classList.contains('live');
+  if (!calm.matches) { stage.dataset.look = 'wait'; setTimeout(() => { if (stage.dataset.look === 'wait' && stuck()) stage.dataset.look = ''; }, 4000); }
+  const pick = (e) => { if (stuck()) stage.dataset.look = e.target.closest?.('.choice')?.dataset.side ?? ''; };
+  for (const type of ['pointerover', 'pointerleave', 'focusin']) stage.addEventListener(type, pick);
 }
