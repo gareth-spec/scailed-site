@@ -6,7 +6,7 @@
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 4.75rem; -webkit-text-size-adjust: 100%; }
-body { background: var(--paper); color: var(--ink); font: 450 clamp(1.0625rem, 1rem + .25vw, 1.25rem)/1.5 Archivo, system-ui, sans-serif; overflow-x: clip; }
+body { background: var(--ink); /* Safari paints its bars with this */ color: var(--ink); font: 450 clamp(1.0625rem, 1rem + .25vw, 1.25rem)/1.5 Archivo, system-ui, sans-serif; overflow-x: clip; }
 h1, h2 { font-weight: 800; font-stretch: 108%; line-height: 1; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: break-word; }
 h2 { font-size: clamp(min(2.1rem, 10.5vw), 4.6vw, 4.75rem); }
 p { text-wrap: pretty; max-width: 42ch; }
@@ -162,11 +162,13 @@ a.choice:focus-visible { outline-offset: -8px; }
 }
 
 /* Visit the shop: the button opens into his rings, they rush past, and the last one is the shop's own blue. */
-.portal { position: fixed; inset: 0; z-index: 2; overflow: clip; pointer-events: none; visibility: hidden; }
+/* On the page, not fixed: Safari copies its bar colour from fixed things, and the white ring turned the bar white. */
+.portal { position: absolute; left: 0; right: 0; top: var(--from-y, 0); height: var(--tall, 0); z-index: 2; overflow: clip; pointer-events: none; visibility: hidden; }
 .portal i { position: absolute; left: var(--x); top: var(--y); width: var(--reach); height: var(--reach); margin: calc(var(--reach) / -2) 0 0 calc(var(--reach) / -2); border-radius: 50%; scale: 0; }
 .portal :nth-child(1) { background: var(--ink); } .portal :nth-child(2) { background: var(--green); } .portal :nth-child(3) { background: var(--white); } .portal :nth-child(4) { background: var(--blue); }
 @media screen and (prefers-reduced-motion: no-preference) {
   .travelling .portal { visibility: visible; }
+  .travelling body { background: var(--blue); transition: background-color .3s linear .45s; }
   .travelling .portal i { animation: pass .56s cubic-bezier(.55, .05, .75, .5) calc(.16s + var(--n) * .085s) both; }
   .travelling main { transform-origin: var(--x) var(--page-y); animation: approach .85s cubic-bezier(.5, 0, .8, .5) .1s both; }
   .travelling .path-you .button { animation: press .3s cubic-bezier(.3, .7, .3, 1); }

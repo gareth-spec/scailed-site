@@ -33,8 +33,9 @@ document.documentElement.classList.add('motion');
   const back = () => { clearTimeout(late); root.classList.remove('travelling'); };
   shop.addEventListener('click', (e) => {
     if (stuck() || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    const b = shop.querySelector('.button').getBoundingClientRect(), x = Math.min(innerWidth, b.left + b.width / 2), y = Math.min(innerHeight, b.top + b.height / 2);
-    for (const [k, v] of [['--x', x], ['--y', y], ['--page-y', y + scrollY], ['--reach', 2 * Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 4]]) root.style.setProperty(k, v + 'px');
+    const b = shop.querySelector('.button').getBoundingClientRect(), x = Math.min(innerWidth, b.left + b.width / 2), mid = Math.min(innerHeight, b.top + b.height / 2) + scrollY,
+      top = Math.max(0, scrollY - 120), tall = Math.min(root.scrollHeight, scrollY + innerHeight + 120) - top, y = mid - top; // 120px spare each way, for the strips behind a phone's bars
+    for (const [k, v] of [['--x', x], ['--y', y], ['--page-y', mid], ['--from-y', top], ['--tall', tall], ['--reach', 2 * Math.hypot(Math.max(x, innerWidth - x), Math.max(y, tall - y)) + 4]]) root.style.setProperty(k, v + 'px');
     root.classList.add('travelling'); late = setTimeout(back, 8000);
   });
   addEventListener('pageshow', back);
